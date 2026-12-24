@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES } from '../../consts';
+import { formatDate, getPublishedPosts, readingTime, slugify, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const category = CATEGORIES[post.data.category];
+
+const related = (await getPublishedPosts())
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 3);
+---
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogImage={post.data.ogImage}
+  type="article"
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+>
+  <article class="wrap">
+    <header class="article-header">
+      <div class="post-meta">
+        <a class="cat" href={`/categoria/${post.data.category}/`}>{category.label}</a>
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <span>· {readingTime(post)} min de lectura</span>
+        {post.data.updatedDate && <span>· Actualizado el {formatDate(post.data.updatedDate)}</span>}
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="description">{post.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {post.data.tags.length > 0 && (
+      <ul class="tag-list" aria-label="Etiquetas">
+        {post.data.tags.map((tag) => (
+          <li><a href={`/etiquetas/${slugify(tag)}/`}>#{tag}</a></li>
+        ))}
+      </ul>
+    )}
+
+    <footer class="article-footer">
+      <p>¿Te ha hecho pensar? Compártelo o sigue leyendo sobre <a href={`/categoria/${post.data.category}/`}>{category.label.toLowerCase()}</a>.</p>
+    </footer>
+
+    {related.length > 0 && (
+      <section aria-labelledby="relacionados">
+        <h2 class="section-title" id="relacionados">También en {category.label}</h2>
+        <ul class="post-list">{related.map((p) => <PostCard post={p} heading="h3" />)}</ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>
