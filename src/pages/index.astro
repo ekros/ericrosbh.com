@@ -1,4 +1,16 @@
 ---
-import HomePage from '../components/pages/HomePage.astro';
+// Ruta del diseño anterior neutralizada (tema Grimorio); borrar cuando se limpie el repo.
+// Duplica la portada Grimorio ([...lang]/index.astro) en idioma fijo,
+// porque esta ruta coincide con la suya.
+import BlogLayout from "../layouts/BlogLayout.astro";
+import PostFeed from "../components/posts/PostFeed.vue";
+import PostListFallback from "../components/posts/PostListFallback.astro";
+import { getPosts, summarize } from "../lib/posts";
+const lang = "es" as const;
+const posts = (await getPosts()).map(summarize);
 ---
-<HomePage lang="es" />
+
+<BlogLayout home pageType="CollectionPage">
+  <PostFeed posts={posts} lang={lang} client:load />
+  <PostListFallback posts={posts} />
+</BlogLayout>

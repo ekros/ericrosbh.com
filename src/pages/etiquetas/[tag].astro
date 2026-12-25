@@ -1,10 +1,5 @@
 ---
-import TagPage from '../../components/pages/TagPage.astro';
-import { getTagPaths } from '../../lib/tags';
-import type { Post } from '../../lib/posts';
-
-export const getStaticPaths = getTagPaths;
-interface Props { label: string; posts: Post[] }
-const { label, posts } = Astro.props;
+// Ruta del diseño anterior neutralizada (tema Grimorio); borrar cuando se limpie el repo.
+// Sin rutas: los artículos viven ahora en /posts/<id>/ (o /en/posts/<id>/).
+export const getStaticPaths = () => [];
 ---
-<TagPage lang="es" label={label} posts={posts} />

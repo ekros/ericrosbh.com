@@ -1,4 +1,15 @@
 ---
-import AboutPage from '../components/pages/AboutPage.astro';
+// Ruta del diseño anterior neutralizada (tema Grimorio); borrar cuando se limpie el repo.
+const base = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+const target = `${base}/about/`;
 ---
-<AboutPage lang="es" />
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Redirigiendo…</title>
+  </head>
+  <body><p><a href={target}>Continuar</a></p></body>
+</html>

@@ -1,10 +1,18 @@
 ---
-import CategoryPage from '../../components/pages/CategoryPage.astro';
-import { CATEGORIES, type Category } from '../../consts';
-
-export function getStaticPaths() {
-  return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
-}
-const category = Astro.params.category as Category;
+// Ruta del diseño anterior neutralizada (tema Grimorio); borrar cuando se limpie el repo.
+export const getStaticPaths = () =>
+  ["tecnologia", "ia", "filosofia"].map((category) => ({ params: { category } }));
+const { category } = Astro.params;
+const base = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+const target = `${base}/posts/?category=${category}`;
 ---
-<CategoryPage lang="es" category={category} />
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Redirigiendo…</title>
+  </head>
+  <body><p><a href={target}>Continuar</a></p></body>
+</html>
