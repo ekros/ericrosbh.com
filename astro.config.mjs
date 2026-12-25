@@ -56,10 +56,6 @@ const newest = () =>
 // https://astro.build/config
 export default defineConfig({
   site: site.href,
-  // Provisional: the site is served from the GitHub Pages subpath
-  // ekros.github.io/ericrosbh.com/ until ericrosbh.com is bought and
-  // connected. Remove this line then (custom domain = site root).
-  base: "/ericrosbh.com",
   output: "static",
   trailingSlash: "always",
   // Preserve the spacing between inline elements when migrating from Astro 5.
