@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { t, type Locale } from '../../i18n/ui';
+import { slugify, type Post } from '../../lib/posts';
+
+interface Props { lang: Locale; label: string; posts: Post[] }
+const { lang, label, posts } = Astro.props;
+const strings = t(lang);
+---
+<BaseLayout lang={lang} alternatePath={`/etiquetas/${slugify(label)}/`} title={`#${label}`} description={strings.tagDescription(label)}>
+  <div class="wrap">
+    <h1 class="page-title">#{label}</h1>
+    <p class="page-lead">{strings.tagCount(posts.length)}</p>
+    <ul class="post-list">{posts.map((post) => <PostCard post={post} lang={lang} />)}</ul>
+  </div>
+</BaseLayout>

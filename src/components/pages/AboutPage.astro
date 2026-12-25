@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../../consts';
+import { t, type Locale } from '../../i18n/ui';
+import { withBase, localePath, localizedUrl } from '../../lib/url';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const strings = t(lang);
+---
+<BaseLayout lang={lang} alternatePath="/sobre/" title={strings.aboutTitle} description={strings.aboutDescription}>
+  <div class="wrap">
+    <h1 class="page-title">{strings.aboutTitle}</h1>
+    <div class="prose">
+      {lang === 'es' ? (
+        <>
+          <p>
+            Soy Eric. Me interesa cómo la tecnología cambia la forma en que
+            pensamos, trabajamos y nos relacionamos — y qué preguntas filosóficas
+            aparecen cuando las máquinas empiezan a hacer cosas que antes solo
+            hacíamos nosotros.
+          </p>
+          <p>
+            Este blog es mi cuaderno público: notas sobre software e inteligencia
+            artificial, lecturas, experimentos y reflexiones. La interfaz está en
+            español e inglés, pero cada artículo se publica una sola vez, en el
+            idioma en que decida escribirlo. Sin prisa y sin algoritmo de por
+            medio: si quieres seguirlo, tienes el <a href={withBase('/rss.xml')}>RSS</a>.
+          </p>
+          <h2>Qué encontrarás aquí</h2>
+        </>
+      ) : (
+        <>
+          <p>
+            I'm Eric. I'm interested in how technology changes the way we think,
+            work and relate to each other — and in the philosophical questions
+            that appear when machines start doing things that used to be ours alone.
+          </p>
+          <p>
+            This blog is my public notebook: notes on software and artificial
+            intelligence, readings, experiments and reflections. The interface is
+            in Spanish and English, but each article is published once, in
+            whichever language I choose to write it. No rush and no algorithm in
+            between: if you'd like to follow along, there's an
+            <a href={withBase(localePath('en', '/rss.xml'))}>RSS feed</a>.
+          </p>
+          <h2>What you'll find here</h2>
+        </>
+      )}
+      <ul>
+        {Object.entries(CATEGORIES).map(([slug, category]) => (
+          <li><a href={localizedUrl(lang, `/categoria/${slug}/`)}>{category.label[lang]}</a>: {category.description[lang]}</li>
+        ))}
+      </ul>
+      <!-- TODO(Eric): añade aquí tus enlaces (GitHub, correo, redes) cuando quieras. -->
+    </div>
+  </div>
+</BaseLayout>

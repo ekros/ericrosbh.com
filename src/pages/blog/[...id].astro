@@ -3,8 +3,9 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES } from '../../consts';
+import { t } from '../../i18n/ui';
 import { formatDate, getPublishedPosts, readingTime, slugify, type Post } from '../../lib/posts';
-import { withBase } from '../../lib/url';
+import { localizedUrl } from '../../lib/url';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -14,6 +15,9 @@ export async function getStaticPaths() {
 interface Props { post: Post }
 const { post } = Astro.props;
 const { Content } = await render(post);
+// La interfaz del artículo sigue el idioma en que está escrito el post.
+const lang = post.data.lang;
+const strings = t(lang);
 const category = CATEGORIES[post.data.category];
 
 const related = (await getPublishedPosts())
@@ -21,6 +25,9 @@ const related = (await getPublishedPosts())
   .slice(0, 3);
 ---
 <BaseLayout
+  lang={lang}
+  alternatePath="/blog/"
+  alternateIsEquivalent={false}
   title={post.data.title}
   description={post.data.description}
   ogImage={post.data.ogImage}
@@ -31,10 +38,10 @@ const related = (await getPublishedPosts())
   <article class="wrap">
     <header class="article-header">
       <div class="post-meta">
-        <a class="cat" href={withBase(`/categoria/${post.data.category}/`)}>{category.label}</a>
-        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-        <span>· {readingTime(post)} min de lectura</span>
-        {post.data.updatedDate && <span>· Actualizado el {formatDate(post.data.updatedDate)}</span>}
+        <a class="cat" href={localizedUrl(lang, `/categoria/${post.data.category}/`)}>{category.label[lang]}</a>
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+        <span>· {readingTime(post)} {strings.minRead}</span>
+        {post.data.updatedDate && <span>· {strings.updatedOn} {formatDate(post.data.updatedDate, lang)}</span>}
       </div>
       <h1>{post.data.title}</h1>
       <p class="description">{post.data.description}</p>
@@ -45,21 +52,21 @@ const related = (await getPublishedPosts())
     </div>
 
     {post.data.tags.length > 0 && (
-      <ul class="tag-list" aria-label="Etiquetas">
+      <ul class="tag-list" aria-label={strings.tagsLabel}>
         {post.data.tags.map((tag) => (
-          <li><a href={withBase(`/etiquetas/${slugify(tag)}/`)}>#{tag}</a></li>
+          <li><a href={localizedUrl(lang, `/etiquetas/${slugify(tag)}/`)}>#{tag}</a></li>
         ))}
       </ul>
     )}
 
     <footer class="article-footer">
-      <p>¿Te ha hecho pensar? Compártelo o sigue leyendo sobre <a href={withBase(`/categoria/${post.data.category}/`)}>{category.label.toLowerCase()}</a>.</p>
+      <p>{strings.shareBefore}<a href={localizedUrl(lang, `/categoria/${post.data.category}/`)}>{category.label[lang].toLowerCase()}</a>{strings.shareAfter}</p>
     </footer>
 
     {related.length > 0 && (
       <section aria-labelledby="relacionados">
-        <h2 class="section-title" id="relacionados">También en {category.label}</h2>
-        <ul class="post-list">{related.map((p) => <PostCard post={p} heading="h3" />)}</ul>
+        <h2 class="section-title" id="relacionados">{strings.alsoIn} {category.label[lang]}</h2>
+        <ul class="post-list">{related.map((p) => <PostCard post={p} heading="h3" lang={lang} />)}</ul>
       </section>
     )}
   </article>

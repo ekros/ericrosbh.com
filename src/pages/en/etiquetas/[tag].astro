@@ -1,0 +1,10 @@
+---
+import TagPage from '../../../components/pages/TagPage.astro';
+import { getTagPaths } from '../../../lib/tags';
+import type { Post } from '../../../lib/posts';
+
+export const getStaticPaths = getTagPaths;
+interface Props { label: string; posts: Post[] }
+const { label, posts } = Astro.props;
+---
+<TagPage lang="en" label={label} posts={posts} />

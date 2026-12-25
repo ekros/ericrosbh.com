@@ -10,6 +10,13 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://ericrosbh.com',
   base: '/ericrosbh.com',
+  // Interfaz bilingüe: español sin prefijo, inglés bajo /en/.
+  // Los artículos no se duplican; cada post vive en su idioma.
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },

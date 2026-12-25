@@ -1,18 +1,21 @@
 ---
 import { CATEGORIES } from '../consts';
+import { t, type Locale } from '../i18n/ui';
 import { formatDate, readingTime, type Post } from '../lib/posts';
-import { withBase } from '../lib/url';
+import { withBase, localizedUrl } from '../lib/url';
 
-interface Props { post: Post; heading?: 'h2' | 'h3' }
-const { post, heading: Heading = 'h2' } = Astro.props;
+interface Props { post: Post; heading?: 'h2' | 'h3'; lang?: Locale }
+const { post, heading: Heading = 'h2', lang = 'es' } = Astro.props;
+const strings = t(lang);
 const category = CATEGORIES[post.data.category];
 ---
 <li class="post-card">
   <div class="post-meta">
-    <a class="cat" href={withBase(`/categoria/${post.data.category}/`)}>{category.label}</a>
-    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-    <span>· {readingTime(post)} min de lectura</span>
+    <a class="cat" href={localizedUrl(lang, `/categoria/${post.data.category}/`)}>{category.label[lang]}</a>
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+    <span>· {readingTime(post)} {strings.minRead}</span>
+    <span class="post-lang" title={post.data.lang === 'es' ? 'Artículo en español' : 'Article in English'}>{post.data.lang.toUpperCase()}</span>
   </div>
-  <Heading><a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a></Heading>
-  <p>{post.data.description}</p>
+  <Heading><a href={withBase(`/blog/${post.id}/`)} hreflang={post.data.lang} lang={post.data.lang}>{post.data.title}</a></Heading>
+  <p lang={post.data.lang}>{post.data.description}</p>
 </li>

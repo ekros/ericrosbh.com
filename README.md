@@ -6,6 +6,8 @@ Blog sobre **tecnología, inteligencia artificial y filosofía**, construido con
 - Sin base de datos ni servidor: HTML estático generado desde Markdown.
 - Artículos en `src/content/blog/` (`.md` o `.mdx`), con esquema validado.
 - Categorías: `tecnologia`, `ia`, `filosofia` · Etiquetas libres.
+- Interfaz bilingüe ES/EN (español sin prefijo, inglés en `/en/`); cada
+  artículo se publica una sola vez, en el idioma de su campo `lang`.
 - RSS (`/rss.xml`), sitemap, SEO/Open Graph, tema claro/oscuro, 404 propia.
 - Despliegue automático con GitHub Actions en cada push a `main`.
 
@@ -31,6 +33,16 @@ npm run preview  # sirve dist/ en local
 
 Los tres artículos que trae el esqueleto son de ejemplo: bórralos o
 reescríbelos.
+
+## Idiomas
+
+La interfaz (menús, portada, listados, «Sobre mí», RSS) está en español e
+inglés: español en la raíz e inglés bajo `/en/`, con selector ES/EN en la
+cabecera. Los artículos **no** se traducen ni se duplican: cada post se
+publica una sola vez, en el idioma que indiques en su frontmatter
+(`lang: 'es'` o `lang: 'en'`), y aparece en los listados de ambos idiomas
+con un distintivo ES/EN. La página del artículo usa la interfaz en el
+idioma del propio artículo.
 
 ## Publicar en GitHub Pages (primera vez)
 

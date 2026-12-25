@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -26,8 +27,8 @@ export function readingTime(post: Post): number {
   return Math.max(1, Math.round(words / 200));
 }
 
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('es-ES', {
+export function formatDate(date: Date, lang: Locale = 'es'): string {
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

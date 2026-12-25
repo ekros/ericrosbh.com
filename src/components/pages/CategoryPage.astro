@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { CATEGORIES, type Category } from '../../consts';
+import { t, type Locale } from '../../i18n/ui';
+import { getPublishedPosts } from '../../lib/posts';
+
+interface Props { lang: Locale; category: Category }
+const { lang, category } = Astro.props;
+const strings = t(lang);
+const info = CATEGORIES[category];
+const posts = (await getPublishedPosts()).filter((p) => p.data.category === category);
+---
+<BaseLayout lang={lang} alternatePath={`/categoria/${category}/`} title={info.label[lang]} description={info.description[lang]}>
+  <div class="wrap">
+    <h1 class="page-title">{info.label[lang]}</h1>
+    <p class="page-lead">{info.description[lang]}</p>
+    {posts.length > 0 ? (
+      <ul class="post-list">{posts.map((post) => <PostCard post={post} lang={lang} />)}</ul>
+    ) : (
+      <p class="empty">{strings.emptyCategory}</p>
+    )}
+  </div>
+</BaseLayout>

@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/url';
+import { t } from '../i18n/ui';
+import { withBase, localizedUrl } from '../lib/url';
+const es = t('es');
+const en = t('en');
 ---
-<BaseLayout title="Página no encontrada" description="La página que buscas no existe o se ha movido.">
+<BaseLayout lang="es" alternatePath="/" alternateIsEquivalent={false} title={es.notFoundTitle} description={es.notFoundDescription}>
   <div class="wrap">
-    <h1 class="page-title">404 — Aquí no hay nada</h1>
-    <p class="page-lead">
-      Como diría un filósofo: la nada también es algo. Pero probablemente
-      buscabas otra cosa.
-    </p>
-    <p><a href={withBase("/")}>Volver a la portada</a> · <a href={withBase("/blog/")}>Ver los artículos</a></p>
+    <h1 class="page-title">{es.notFoundHeading}</h1>
+    <p class="page-lead">{es.notFoundLead}</p>
+    <p><a href={withBase("/")}>{es.backHome}</a> · <a href={withBase("/blog/")}>{es.viewArticles}</a></p>
+    <p lang="en"><a href={localizedUrl('en', '/')}>{en.backHome}</a> · <a href={localizedUrl('en', '/blog/')}>{en.viewArticles}</a></p>
   </div>
 </BaseLayout>

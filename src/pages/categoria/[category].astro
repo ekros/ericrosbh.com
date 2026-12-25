@@ -1,25 +1,10 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
+import CategoryPage from '../../components/pages/CategoryPage.astro';
 import { CATEGORIES, type Category } from '../../consts';
-import { getPublishedPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
   return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
 }
-
 const category = Astro.params.category as Category;
-const info = CATEGORIES[category];
-const posts = (await getPublishedPosts()).filter((p) => p.data.category === category);
 ---
-<BaseLayout title={info.label} description={info.description}>
-  <div class="wrap">
-    <h1 class="page-title">{info.label}</h1>
-    <p class="page-lead">{info.description}</p>
-    {posts.length > 0 ? (
-      <ul class="post-list">{posts.map((post) => <PostCard post={post} />)}</ul>
-    ) : (
-      <p class="empty">Todavía no hay artículos en esta categoría.</p>
-    )}
-  </div>
-</BaseLayout>
+<CategoryPage lang="es" category={category} />

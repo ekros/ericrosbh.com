@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { t, type Locale } from '../../i18n/ui';
+import { getPublishedPosts } from '../../lib/posts';
+import { withBase, localePath } from '../../lib/url';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const strings = t(lang);
+const posts = await getPublishedPosts();
+---
+<BaseLayout lang={lang} alternatePath="/blog/" title={strings.articlesTitle} description={strings.articlesDescription}>
+  <div class="wrap">
+    <h1 class="page-title">{strings.articlesTitle}</h1>
+    <p class="page-lead">{strings.articlesLeadBefore}<a href={withBase(localePath(lang, '/rss.xml'))}>RSS</a>{strings.articlesLeadAfter}</p>
+    {posts.length > 0 ? (
+      <ul class="post-list">{posts.map((post) => <PostCard post={post} lang={lang} />)}</ul>
+    ) : (
+      <p class="empty">{strings.noPosts}</p>
+    )}
+  </div>
+</BaseLayout>
