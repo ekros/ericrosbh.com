@@ -1,0 +1,67 @@
+{
+  "site": {
+    "name": "Eric Ros",
+    "logoText": "Eric Ros",
+    "favicon": "/favicon.svg",
+    "keywords": {
+      "es": [
+        "Eric Ros",
+        "tecnología",
+        "inteligencia artificial",
+        "filosofía",
+        "Astro"
+      ],
+      "en": [
+        "Eric Ros",
+        "technology",
+        "artificial intelligence",
+        "philosophy",
+        "Astro"
+      ]
+    }
+  },
+  "author": {
+    "name": {
+      "es": "Eric Ros",
+      "en": "Eric Ros"
+    },
+    "handle": "ericrosbh.com",
+    "github": "https://github.com/ekros"
+  },
+  "navigation": [
+    {
+      "label": "nav.home",
+      "url": "/"
+    },
+    {
+      "label": "nav.posts",
+      "url": "/posts/"
+    },
+    {
+      "label": "nav.projects",
+      "url": "/projects/"
+    },
+    {
+      "label": "nav.about",
+      "url": "/about/"
+    }
+  ],
+  "socialLinks": [
+    {
+      "name": "GitHub",
+      "label": "",
+      "icon": "icon-[simple-icons--github]",
+      "url": "$author.github"
+    },
+    {
+      "name": "RSS",
+      "label": "common.rss",
+      "icon": "icon-[lucide--rss]",
+      "url": "/rss.xml"
+    }
+  ],
+  "text": {
+    "es": {},
+    "en": {}
+  }
+}

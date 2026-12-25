@@ -1,37 +1,53 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
-import type { Locale } from '../i18n/ui';
+import { getCollection, type CollectionEntry } from "astro:content";
+import { categoryNames } from "../data/post-options";
+import type { Language } from "../i18n";
 
-export type Post = CollectionEntry<'blog'>;
+export type PostSummary = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  tags: string[];
+  featured: boolean;
+  lang: Language;
+  minutes: number;
+  // The post's first image, shown on the list card. Empty when it has none.
+  cover: string;
+};
+export const categories = categoryNames;
 
-/** Artículos publicados (sin borradores ni futuros), del más reciente al más antiguo. */
-export async function getPublishedPosts(): Promise<Post[]> {
-  const now = new Date();
-  const posts = await getCollection(
-    'blog',
-    ({ data }) => !data.draft && data.pubDate <= now,
+// Every post appears in both language listings; each post is published
+// once, in its own language (data.lang), never duplicated or translated.
+export async function getPosts() {
+  return (await getCollection("posts", ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
-
-export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+export function summarize(post: CollectionEntry<"posts">): PostSummary {
+  const id = getPostId(post);
+  return {
+    id,
+    ...post.data,
+    date: post.data.date.toISOString().slice(0, 10),
+    minutes: readingMinutes(post.body ?? "", post.data.lang),
+    cover: firstImage(post.body ?? "") ?? "",
+  };
 }
-
-export function readingTime(post: Post): number {
-  const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
+// First Markdown image in the body: ![alt](url).
+function firstImage(body: string): string | undefined {
+  return body.match(/!\[[^\]]*\]\(\s*(\S+?)\s*\)/)?.[1];
 }
-
-export function formatDate(date: Date, lang: Locale = 'es'): string {
-  return new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'Europe/Madrid',
-  }).format(date);
+export function countWords(body: string): number {
+  return body.trim().split(/\s+/).filter(Boolean).length;
+}
+function readingMinutes(body: string, lang: string): number {
+  const rate = lang === "es" ? 180 : 200;
+  return Math.max(1, Math.ceil(countWords(body) / rate));
+}
+export function getPostId(post: CollectionEntry<"posts">): string {
+  return post.id;
+}
+export function getTags(posts: PostSummary[]) {
+  return [...new Set(posts.flatMap((post) => post.tags))];
 }

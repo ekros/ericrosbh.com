@@ -1,0 +1,10 @@
+{
+  "name": "Eric Ros",
+  "short_name": "Eric Ros",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#17191c",
+  "background_color": "#17191c",
+  "display": "standalone"
+}

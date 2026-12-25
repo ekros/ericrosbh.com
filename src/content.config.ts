@@ -1,23 +1,25 @@
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+import { categoryNames, normalizeCategory } from "./data/post-options";
+import { defaultLanguage, languages } from "./i18n";
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+const posts = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/posts" }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    category: z.enum(['tecnologia', 'ia', 'filosofia']),
-    // Idioma en el que está escrito el artículo. La interfaz del blog es
-    // bilingüe (ES/EN), pero cada post se publica una sola vez, en su idioma.
-    lang: z.enum(['es', 'en']).default('es'),
-    tags: z.array(z.string()).default([]),
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    date: z.coerce.date(),
+    // Optional: set when you revise a post so search engines see the update.
+    updated: z.coerce.date().optional(),
+    lang: z.enum(languages).default(defaultLanguage),
+    category: z.preprocess(
+      (value) => (typeof value === "string" ? normalizeCategory(value) : value),
+      z.enum(categoryNames),
+    ),
+    tags: z.array(z.string().trim().min(1)),
+    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
-    // Ruta pública opcional, p. ej. '/images/mi-articulo.jpg'
-    ogImage: z.string().optional(),
   }),
 });
-
-export const collections = { blog };
+export const collections = { posts };

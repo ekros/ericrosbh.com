@@ -1,119 +1,202 @@
-# ericrosbh.com — Blog personal
+# Eric Ros — blog personal (prototipo con Grimorio)
 
-Blog sobre **tecnología, inteligencia artificial y filosofía**, construido con
-[Astro](https://astro.build) y desplegado en **GitHub Pages**.
+Prototipo local del blog de Eric Ros sobre tecnología, IA y filosofía,
+construido sobre el tema **Grimorio** (ver atribución y licencia MIT al
+final; el README original del tema sigue debajo).
 
-- Sin base de datos ni servidor: HTML estático generado desde Markdown.
-- Artículos en `src/content/blog/` (`.md` o `.mdx`), con esquema validado.
-- Categorías: `tecnologia`, `ia`, `filosofia` · Etiquetas libres.
-- Interfaz bilingüe ES/EN (español sin prefijo, inglés en `/en/`); cada
-  artículo se publica una sola vez, en el idioma de su campo `lang`.
-- RSS (`/rss.xml`), sitemap, SEO/Open Graph, tema claro/oscuro, 404 propia.
-- Despliegue automático con GitHub Actions en cada push a `main`.
+## Cómo funciona aquí
 
-## Desarrollo local
-
-Requiere Node ≥ 22.23.4 (recomendado: 24, ver `.nvmrc`).
-
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run check    # comprobación de tipos
-npm run build    # genera dist/
-npm run preview  # sirve dist/ en local
-```
+- **Interfaz bilingüe:** español en la raíz (`/`, `/posts/`, `/about/`),
+  inglés bajo `/en/`. Solo menús y páginas fijas.
+- **Los artículos no se traducen ni se duplican.** Cada post se publica una
+  sola vez, en el idioma de su campo `lang`, y aparece en los listados de
+  ambos idiomas con distintivo ES/EN. Un post en español vive en
+  `/posts/<slug>/`; uno en inglés, en `/en/posts/<slug>/`, con la interfaz
+  en el idioma del artículo. El selector de idioma en un post lleva al
+  índice del otro idioma.
+- **Categorías:** `tecnologia`, `ia`, `filosofia` (etiquetas EN:
+  Technology / AI / Philosophy), definidas en `src/data/post-options.ts` y
+  `src/i18n/{es,en}.json`.
 
 ## Escribir un artículo
 
-1. Copia `docs/plantilla-articulo.md` a `src/content/blog/mi-articulo.md`.
-   El nombre del archivo será la URL: `/blog/mi-articulo/`.
-2. Rellena el frontmatter (`title`, `description`, `pubDate`, `category`,
-   `tags`). Con `draft: true` no se publica; con fecha futura, tampoco.
-3. `git push` a `main` y GitHub Actions despliega solo.
+Crea `src/content/posts/mi-articulo.md` (Markdown; no hay MDX):
 
-Los tres artículos que trae el esqueleto son de ejemplo: bórralos o
-reescríbelos.
+```md
+---
+title: 'Mi artículo'
+description: 'Resumen para listados, RSS y SEO.'
+date: 2026-12-25
+lang: es          # o en — decide la URL y la interfaz del artículo
+category: ia      # tecnologia | ia | filosofia
+tags: ['agentes']
+draft: false      # opcional
+---
 
-## Idiomas
+Contenido…
+```
 
-La interfaz (menús, portada, listados, «Sobre mí», RSS) está en español e
-inglés: español en la raíz e inglés bajo `/en/`, con selector ES/EN en la
-cabecera. Los artículos **no** se traducen ni se duplican: cada post se
-publica una sola vez, en el idioma que indiques en su frontmatter
-(`lang: 'es'` o `lang: 'en'`), y aparece en los listados de ambos idiomas
-con un distintivo ES/EN. La página del artículo usa la interfaz en el
-idioma del propio artículo.
+## Desarrollo y despliegue
 
-## Publicar en GitHub Pages (primera vez)
+```sh
+pnpm install --frozen-lockfile
+pnpm dev      # vista previa local
+pnpm build    # check + build en dist/
+```
 
-1. Crea un repositorio en GitHub, por ejemplo `ericrosbh.com` (público).
-2. Sube este proyecto:
+- **Base provisional:** `astro.config.mjs` lleva `base: "/ericrosbh.com"`
+  porque el sitio se sirve en la subruta de GitHub Pages
+  `ekros.github.io/ericrosbh.com/`. Al comprar y conectar el dominio
+  ericrosbh.com, borra esa línea (con dominio propio el sitio vive en la
+  raíz) y los enlaces canónicos dejarán de llevar el prefijo.
+- El tema traía `.github/workflows/ci.yml`; se ha retirado de este
+  prototipo y **no debe incluirse en ninguna subida** hecha con la app de
+  GitHub de Muse (sin permiso de workflows). El workflow de despliegue
+  existente en el repo se mantiene tal cual.
+- La suite Playwright del tema (`tests/`) sigue asumiendo el modelo
+  original (inglés en raíz, posts emparejados); habría que adaptarla antes
+  de usarla como red de seguridad.
 
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Esqueleto del blog con Astro"
-   git remote add origin https://github.com/<tu-usuario>/ericrosbh.com.git
-   git push -u origin main
-   ```
+## Atribución
 
-3. En el repo: **Settings → Pages → Build and deployment → Source:
-   GitHub Actions**.
-4. El workflow `.github/workflows/deploy.yml` compila y publica. La URL
-   provisional será `https://<tu-usuario>.github.io/ericrosbh.com/`.
+Tema [Grimorio](https://github.com/sud0pls/Grimorio-astro) de sud0pls,
+licencia MIT (ver `LICENSE`, que se conserva). Adaptado para este blog:
+español por defecto, modelo de post único por idioma, categorías propias
+y base de GitHub Pages.
 
-> Nota: `astro.config.mjs` apunta a `https://ericrosbh.com` (dominio final)
-> pero lleva `base: '/ericrosbh.com'` provisional, para que CSS y enlaces
-> carguen en la URL `ekros.github.io/ericrosbh.com/` mientras el dominio no
-> esté conectado. Al conectar el dominio, borra la línea de `base`.
+---
 
-## Conectar el dominio ericrosbh.com (cuando lo compres)
+# Grimorio
 
-1. En el repo: **Settings → Pages → Custom domain**: escribe
-   `ericrosbh.com` y guarda. (El archivo `public/CNAME` ya lo declara;
-   con despliegue por Actions, el ajuste de Settings es el que manda.)
-2. En tu registrador, crea estos registros DNS:
+A fast, bilingual blog theme for Astro, built for writing of any kind: guides, notes, essays, or a dev log. English and Spanish out of the box, light/dark themes, full-text search, and social images generated at build time. No client-side framework runs the page: Vue powers only the few interactive islands, everything else ships as static HTML.
 
-   | Tipo  | Nombre | Valor |
-   |-------|--------|-------|
-   | A     | `@`    | `185.199.108.153` |
-   | A     | `@`    | `185.199.109.153` |
-   | A     | `@`    | `185.199.110.153` |
-   | A     | `@`    | `185.199.111.153` |
-   | AAAA  | `@`    | `2606:50c0:8000::153` |
-   | AAAA  | `@`    | `2606:50c0:8001::153` |
-   | AAAA  | `@`    | `2606:50c0:8002::153` |
-   | AAAA  | `@`    | `2606:50c0:8003::153` |
-   | CNAME | `www`  | `<tu-usuario>.github.io` |
+**[Live demo](https://grimorio-astro.pages.dev)** · built with [Astro](https://astro.build), [Vue](https://vuejs.org) and [Tailwind CSS](https://tailwindcss.com).
 
-3. Espera a que el DNS propague y GitHub verifique el dominio. Después,
-   activa **Enforce HTTPS** en Settings → Pages.
-4. Opcional pero recomendado: verifica el dominio en tu cuenta
-   (**Settings de tu perfil → Pages → Add a domain**) para evitar que otra
-   persona pueda reclamarlo en GitHub Pages.
+> Grimorio ships with example posts and copy so you can see every feature working. Replace them with your own — see [Make it yours](#make-it-yours).
 
-## Estructura
+## Features
+
+- **Bilingual.** English at `/`, Spanish at `/es/`, with a language switch that keeps you on the same page. Change the default or add/drop a language from one config file.
+- **Writing-first.** Markdown posts with categories, tags, a monthly archive, and pagination. Pair a post across languages by giving both files the same name.
+- **Search.** Client-side full-text search over every post, opened with `Ctrl` / `⌘ + K`.
+- **Light and dark.** Theme toggle that respects the system preference and `prefers-reduced-motion`, with no flash on load.
+- **Generated images.** Each post gets a 1200×630 social card and a wide hero banner rendered from its title and category at build time — no design work per post. Drop an image in `src/assets/banners/` to override the banner for a specific post.
+- **SEO without the busywork.** Per-page canonical URLs, `hreflang`, Open Graph and Twitter tags, JSON-LD structured data, a `sitemap.xml` with real `lastmod` dates, per-language RSS, `robots.txt`, and an `llms.txt` summary for AI crawlers.
+- **Fast by default.** Static output, inlined critical CSS, hover prefetching, and self-hosted fonts. A clean build scores 100 across the board in Lighthouse.
+- **Tested.** A Playwright suite covers navigation, search, theming, i18n, and metadata on both desktop and mobile viewports.
+
+## Tech stack
+
+Astro 7 · Vue 3 (islands only) · Tailwind CSS 4 · TypeScript · Satori + Sharp for image generation · Playwright for tests.
+
+## Quick start
+
+You need **Node.js 24** (22.12 minimum) and **pnpm 10.33**.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open <http://localhost:4321>.
+
+| Command         | What it does                                    |
+| --------------- | ----------------------------------------------- |
+| `pnpm dev`      | Start the dev server                            |
+| `pnpm build`    | Type-check, then build to `dist/`               |
+| `pnpm preview`  | Serve the production build locally              |
+| `pnpm check`    | Type-check Astro, Vue, and TypeScript           |
+| `pnpm test`     | Build and run the browser tests                 |
+| `pnpm format`   | Format the codebase with Prettier               |
+
+## Project structure
 
 ```
 src/
-  consts.ts               Título, descripción y categorías del sitio
-  content.config.ts       Esquema de los artículos (Zod)
-  content/blog/           Artículos en Markdown/MDX
-  layouts/BaseLayout.astro  HTML base, SEO, cabecera y pie
-  components/PostCard.astro Tarjeta de artículo en listados
-  lib/posts.ts            Utilidades: publicados, fechas, lectura, slugs
-  pages/                  Portada, /blog, /categoria, /etiquetas, /sobre, RSS, 404
-  styles/global.css       Estilos (tema claro/oscuro)
-public/                   CNAME, robots.txt, favicon, imagen social
-.github/workflows/        Despliegue a GitHub Pages
-docs/                     Plantilla de artículo
+├─ assets/            Avatar (and optional per-post banner overrides)
+├─ components/        Vue islands + Astro layout pieces
+├─ content/posts/     Your posts, as es/ and en/ Markdown
+├─ data/              Category and projects data
+├─ i18n/              UI strings (es.json, en.json) + language config
+├─ layouts/           Base and blog layouts
+├─ lib/               Image generation, post helpers
+├─ pages/             Routes, feeds, sitemap, OG/banner endpoints
+└─ styles/global.css  Theme colors and base styles
+public/               Favicons, fonts, static SVGs
 ```
 
-## Personalizar
+## Make it yours
 
-- Nombre, descripción y categorías: `src/consts.ts`.
-- Portada: `src/pages/index.astro` · Página «Sobre mí»: `src/pages/sobre.astro`.
-- Colores y tipografía: variables CSS al inicio de `src/styles/global.css`.
-- Favicon e imagen social: `public/favicon.svg` y `public/og-default.svg`
-  (para redes sociales, una imagen PNG/JPG de 1200×630 funciona mejor que SVG;
-  sustitúyela y actualiza la referencia en `BaseLayout.astro`).
+Everything you'll normally touch lives in a handful of files:
+
+| What                        | Where                                                    |
+| --------------------------- | -------------------------------------------------------- |
+| Site name, author, nav, links | `src/site.config.json`                                 |
+| All interface text          | `src/i18n/es.json`, `src/i18n/en.json`                   |
+| Avatar                      | `src/assets/avatar.svg` (optimized WebP is generated)    |
+| Theme colors                | `src/styles/global.css` (`:root` and `:root.dark`)       |
+| Posts                       | `src/content/posts/es/`, `src/content/posts/en/`         |
+| Projects page               | `src/data/projects.ts`                                   |
+| Production domain           | `SITE_URL` in `.env` (see `.env.example`)                |
+
+After cloning, delete the example posts in `src/content/posts/` and the favicons in `public/` you want to replace, then set your domain so the canonical URLs, feeds, sitemap, and social images point at the right place.
+
+### Writing a post
+
+Create `src/content/posts/<lang>/<slug>.md`. Use the **same slug** in `es/` and `en/` so the language switch links the two versions.
+
+```yaml
+---
+title: "My post"
+description: "One or two sentences. Used for SEO and the social card."
+date: 2026-09-20
+lang: en # must match the folder
+category: notes # guides | notes | stories
+tags: ["Guides", "Astro"]
+featured: false # featured posts are highlighted on the home page
+draft: false # drafts are excluded from the build
+updated: 2026-10-01 # optional: last-reviewed date, used in the sitemap
+---
+```
+
+The body is standard Markdown: headings, tables, fenced code (with a copy button and syntax highlighting), blockquotes, and images all work. For diagrams, drop an SVG in `public/` and reference it with a `<figure class="diagram">`.
+
+### Renaming categories
+
+The three example categories are `guides`, `notes`, and `stories`. To change them, edit the list in `src/data/post-options.ts`, the enum in `src/content.config.ts`, and the `category.*` labels in both `src/i18n/*.json`.
+
+### Changing languages
+
+Languages are declared in `src/i18n/index.ts` (`languages` and `defaultLanguage`). To run the site in a single language, keep one entry; to swap the default, change `defaultLanguage`. Keep the sitemap locales in `astro.config.mjs` in sync.
+
+## Deployment
+
+The site is fully static — any host that serves a folder works (Cloudflare Pages, Netlify, Vercel, GitHub Pages, a plain bucket). Set `SITE_URL` to your production origin before building so metadata is correct.
+
+### Cloudflare Pages
+
+1. Push the repo to GitHub.
+2. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
+3. Build settings:
+
+   | Field                  | Value        |
+   | ---------------------- | ------------ |
+   | Framework preset       | Astro        |
+   | Build command          | `pnpm build` |
+   | Build output directory | `dist`       |
+
+4. Add `SITE_URL=https://yourdomain.com` under **Settings → Environment variables**, then add your domain under **Custom domains**.
+
+Cloudflare reads the Node version from `.node-version` and pnpm from `package.json`. Every push to `main` ships a new version.
+
+## Credits
+
+Grimorio is based on [Kanade-Astro](https://github.com/sudoriaa/Kanade-Astro) by sudoriaa, reworked and extended (design, i18n defaults, content, and features).
+
+IBM Plex Sans and IBM Plex Mono are used under the SIL Open Font License; the license texts live in `public/fonts/licenses/`.
+
+The example post images are photos from [Unsplash](https://unsplash.com) (via Lorem Picsum), free to use under the Unsplash License. Replace them with your own in `public/covers/`.
+
+## License
+
+[MIT](./LICENSE).

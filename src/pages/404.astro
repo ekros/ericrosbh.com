@@ -1,15 +1,48 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { t } from '../i18n/ui';
-import { withBase, localizedUrl } from '../lib/url';
-const es = t('es');
-const en = t('en');
+import { getLanguageFromPath, localizePath, useTranslations } from "../i18n";
+import BaseLayout from "../layouts/BaseLayout.astro";
+const t = useTranslations(getLanguageFromPath(Astro.url.pathname));
 ---
-<BaseLayout lang="es" alternatePath="/" alternateIsEquivalent={false} title={es.notFoundTitle} description={es.notFoundDescription}>
-  <div class="wrap">
-    <h1 class="page-title">{es.notFoundHeading}</h1>
-    <p class="page-lead">{es.notFoundLead}</p>
-    <p><a href={withBase("/")}>{es.backHome}</a> · <a href={withBase("/blog/")}>{es.viewArticles}</a></p>
-    <p lang="en"><a href={localizedUrl('en', '/')}>{en.backHome}</a> · <a href={localizedUrl('en', '/blog/')}>{en.viewArticles}</a></p>
+
+<BaseLayout title={t("error.title")} heroTitle={t("error.heroTitle")} noindex>
+  <div class="shell missing-page">
+    <div class="card page-card">
+      <span class="missing-number">404</span>
+      <h2>{t("error.heading")}</h2>
+      <p>{t("error.description")}</p>
+      <a href={localizePath("es", "/")} class="btn">
+        {t("error.home")}
+      </a>
+      <a href={localizePath("es", "/posts/")} class="btn secondary">
+        {t("error.posts")}
+      </a>
+    </div>
   </div>
 </BaseLayout>
+<style>
+  .missing-page {
+    padding-top: 48px;
+    padding-bottom: 64px;
+    max-width: 640px;
+    text-align: center;
+  }
+  .missing-number {
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .missing-page h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+  }
+  .missing-page p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0 0 24px;
+  }
+  .missing-page .btn {
+    margin: 4px;
+  }
+</style>
