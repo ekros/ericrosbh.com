@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
 ---
 <BaseLayout title="Página no encontrada" description="La página que buscas no existe o se ha movido.">
   <div class="wrap">
@@ -8,6 +9,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       Como diría un filósofo: la nada también es algo. Pero probablemente
       buscabas otra cosa.
     </p>
-    <p><a href="/">Volver a la portada</a> · <a href="/blog/">Ver los artículos</a></p>
+    <p><a href={withBase("/")}>Volver a la portada</a> · <a href={withBase("/blog/")}>Ver los artículos</a></p>
   </div>
 </BaseLayout>

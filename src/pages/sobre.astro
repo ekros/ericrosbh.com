@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
 ---
 <BaseLayout title="Sobre mí" description="Quién es Eric y por qué escribe sobre tecnología, IA y filosofía.">
   <div class="wrap">
@@ -15,13 +16,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Este blog es mi cuaderno público: notas sobre software e inteligencia
         artificial, lecturas, experimentos y reflexiones. Sin prisa y sin
         algoritmo de por medio: si quieres seguirlo, tienes el
-        <a href="/rss.xml">RSS</a>.
+        <a href={withBase("/rss.xml")}>RSS</a>.
       </p>
       <h2>Qué encontrarás aquí</h2>
       <ul>
-        <li><a href="/categoria/tecnologia/">Tecnología</a>: herramientas, código y oficio.</li>
-        <li><a href="/categoria/ia/">Inteligencia artificial</a>: modelos, agentes y sus consecuencias.</li>
-        <li><a href="/categoria/filosofia/">Filosofía</a>: mente, conocimiento, ética y sentido.</li>
+        <li><a href={withBase("/categoria/tecnologia/")}>Tecnología</a>: herramientas, código y oficio.</li>
+        <li><a href={withBase("/categoria/ia/")}>Inteligencia artificial</a>: modelos, agentes y sus consecuencias.</li>
+        <li><a href={withBase("/categoria/filosofia/")}>Filosofía</a>: mente, conocimiento, ética y sentido.</li>
       </ul>
       <!-- TODO(Eric): añade aquí tus enlaces (GitHub, correo, redes) cuando quieras. -->
     </div>

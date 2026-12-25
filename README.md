@@ -50,12 +50,10 @@ reescríbelos.
 4. El workflow `.github/workflows/deploy.yml` compila y publica. La URL
    provisional será `https://<tu-usuario>.github.io/ericrosbh.com/`.
 
-> Nota: `astro.config.mjs` ya apunta a `https://ericrosbh.com` (dominio
-> final, sin `base`). Los enlaces internos son absolutos desde la raíz, así
-> que en la URL provisional `github.io/<repo>` algunas rutas pueden no
-> resolver hasta conectar el dominio. Si quieres previsualizar ahí antes de
-> comprarlo, añade temporalmente `base: '/ericrosbh.com'` en
-> `astro.config.mjs` y retíralo al conectar el dominio.
+> Nota: `astro.config.mjs` apunta a `https://ericrosbh.com` (dominio final)
+> pero lleva `base: '/ericrosbh.com'` provisional, para que CSS y enlaces
+> carguen en la URL `ekros.github.io/ericrosbh.com/` mientras el dominio no
+> esté conectado. Al conectar el dominio, borra la línea de `base`.
 
 ## Conectar el dominio ericrosbh.com (cuando lo compres)
 

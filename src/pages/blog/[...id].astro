@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES } from '../../consts';
 import { formatDate, getPublishedPosts, readingTime, slugify, type Post } from '../../lib/posts';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -30,7 +31,7 @@ const related = (await getPublishedPosts())
   <article class="wrap">
     <header class="article-header">
       <div class="post-meta">
-        <a class="cat" href={`/categoria/${post.data.category}/`}>{category.label}</a>
+        <a class="cat" href={withBase(`/categoria/${post.data.category}/`)}>{category.label}</a>
         <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
         <span>· {readingTime(post)} min de lectura</span>
         {post.data.updatedDate && <span>· Actualizado el {formatDate(post.data.updatedDate)}</span>}
@@ -46,13 +47,13 @@ const related = (await getPublishedPosts())
     {post.data.tags.length > 0 && (
       <ul class="tag-list" aria-label="Etiquetas">
         {post.data.tags.map((tag) => (
-          <li><a href={`/etiquetas/${slugify(tag)}/`}>#{tag}</a></li>
+          <li><a href={withBase(`/etiquetas/${slugify(tag)}/`)}>#{tag}</a></li>
         ))}
       </ul>
     )}
 
     <footer class="article-footer">
-      <p>¿Te ha hecho pensar? Compártelo o sigue leyendo sobre <a href={`/categoria/${post.data.category}/`}>{category.label.toLowerCase()}</a>.</p>
+      <p>¿Te ha hecho pensar? Compártelo o sigue leyendo sobre <a href={withBase(`/categoria/${post.data.category}/`)}>{category.label.toLowerCase()}</a>.</p>
     </footer>
 
     {related.length > 0 && (

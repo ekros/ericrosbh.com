@@ -2,13 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPublishedPosts } from '../../lib/posts';
+import { withBase } from '../../lib/url';
 
 const posts = await getPublishedPosts();
 ---
 <BaseLayout title="Artículos" description="Todos los artículos del blog: tecnología, inteligencia artificial y filosofía.">
   <div class="wrap">
     <h1 class="page-title">Artículos</h1>
-    <p class="page-lead">Todo lo publicado, del más reciente al más antiguo. También puedes seguir el blog por <a href="/rss.xml">RSS</a>.</p>
+    <p class="page-lead">Todo lo publicado, del más reciente al más antiguo. También puedes seguir el blog por <a href={withBase("/rss.xml")}>RSS</a>.</p>
     {posts.length > 0 ? (
       <ul class="post-list">{posts.map((post) => <PostCard post={post} />)}</ul>
     ) : (
